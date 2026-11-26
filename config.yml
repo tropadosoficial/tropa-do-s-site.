@@ -1,0 +1,45 @@
+# CMS preparado para GitHub + hospedagem estática.
+# Antes de ativar: substitua SEU_USUARIO/SEU_REPOSITORIO e configure OAuth
+# no provedor de hospedagem (Netlify Identity/Git Gateway ou fluxo equivalente).
+backend:
+  name: github
+  repo: SEU_USUARIO/SEU_REPOSITORIO
+  branch: main
+  base_url: https://SEU-SITE.netlify.app
+  auth_endpoint: oauth
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+locale: "pt"
+site_url: "https://SEU-SITE.netlify.app"
+
+collections:
+  - name: "configuracao"
+    label: "Configuração do evento"
+    files:
+      - name: "evento"
+        label: "Dados do evento"
+        file: "content/evento.yml"
+        fields:
+          - {label: "Data e horário", name: "date", widget: "string", required: false}
+          - {label: "Endereço", name: "address", widget: "string", required: false}
+          - {label: "Como chegar", name: "directions", widget: "text", required: false}
+          - {label: "Regras de entrada", name: "entryRules", widget: "text", required: false}
+          - {label: "Piscina e segurança", name: "poolRules", widget: "text", required: false}
+          - {label: "Itens permitidos", name: "items", widget: "text", required: false}
+          - {label: "Menores", name: "minors", widget: "text", required: false}
+          - {label: "Cancelamento e reembolso", name: "refund", widget: "text", required: false}
+          - {label: "Link Sympla", name: "symplaUrl", widget: "string", required: false}
+          - {label: "Instagram do evento", name: "instagramEvent", widget: "string", required: false}
+          - {label: "Instagram Shock Wear", name: "instagramBrand", widget: "string", required: false}
+          - {label: "WhatsApp (somente números)", name: "whatsappNumber", widget: "string", required: false}
+  - name: "galeria"
+    label: "Galeria"
+    folder: "content/galeria"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Imagem", name: "image", widget: "image"}
+      - {label: "Descrição", name: "body", widget: "text", required: false}
